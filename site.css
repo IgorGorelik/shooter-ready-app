@@ -44,8 +44,8 @@ p{text-wrap:pretty}a{color:var(--link)}img,svg{display:block;max-width:100%}img{
 @media (max-width:420px){.top .wrap{gap:2px;padding-inline:16px}.logo{font-size:15px;gap:8px}.top .pill{padding:9px 12px;font-size:14px}.ghost{padding:7px}}
 
 /* Первый экран: стрельбище в сумерках */
-.hero{position:relative;background:var(--night);overflow:hidden;margin-top:-64px;padding-top:64px}
-.range{position:absolute;inset:0;background:linear-gradient(#0a0c0e59,#0a0c0e00 35%,#0a0c0e 98%),url(img/range.webp) 50% 0/cover}
+.hero{position:relative;isolation:isolate;background:var(--night);overflow:hidden;margin-top:-64px;padding-top:64px}
+.range{position:absolute;inset:0;z-index:-2;background:linear-gradient(#0a0c0e59,#0a0c0e00 35%,#0a0c0e 98%),url(img/range.webp) 50% 0/cover}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:min(860px,calc(100svh - 60px));padding-block:56px 40px}
 .hero h1{text-shadow:0 2px 30px #000a}.hero .lead{color:#dfe5e3;margin-top:24px;text-shadow:0 1px 16px #000c}.facts{color:#c4cccb;font-size:16px;max-width:19em;line-height:1.4}
 .show{position:relative;display:grid;place-items:center}
@@ -178,3 +178,12 @@ footer .more-apps:hover{background:#ffffff26;text-decoration:none}.more-apps svg
 .move .weather:before{animation:dawn linear both;animation-timeline:view()}@keyframes dawn{0%,18%{opacity:1}46%,100%{opacity:0}}
 .move .weather:after{animation:dusk linear both;animation-timeline:view()}@keyframes dusk{0%,60%{opacity:0}100%{opacity:1}}}
 .fest{gap:10px;color:#dfe5e3}.fest:after{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#fff 7px,#0000 7.500px) #8b959466;transition:background .2s}.fest[aria-pressed=true]:after{background:radial-gradient(circle at 24px 10px,#fff 7px,#0000 7.500px) var(--go)}
+
+/* Праздник на всей странице: слой над фоном секций и под их содержимым; у закреплённой сцены — под ней целиком */
+.fall{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:1;pointer-events:none}.fall.over{z-index:5}
+/* Снимок стрельбища лежит под холстом набора (z-index -1), а первый экран начинается под шапкой: иначе гирлянды не видно */
+.party .hero{margin-top:0;padding-top:0}
+.party main{touch-action:manipulation}.party .suggest{position:relative}.party .suggest,.party .hero,.party .apart .hold{z-index:2}.party .apart .hold{position:relative}.party.move .apart .hold{position:sticky}
+.party :is(section:not(.hero,.apart),footer)>:is(.wrap,.apps){position:relative;z-index:2}
+@media (max-height:760px){.party.move .apart .hold{position:relative}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}}@media print{.fall{display:none}}
