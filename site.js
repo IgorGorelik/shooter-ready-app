@@ -18,6 +18,8 @@ const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k)
   }
 }
 
+$$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover?.())); // «Другие приложения» — на этой же странице
+
 { // Шкала: пройденные разделы — уже сделанные выстрелы
   const dots = $$('.string a').map(a => [a, $(a.hash)]).filter(x => x[1]);
   if (dots.length) {
@@ -155,6 +157,7 @@ if ($('.gbook')) { // Руководство: обложки, одна глав�
   const open = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (id === 'iphone') { device('iphone'); history.replaceState(null, '', location.pathname + location.search); return open(); }
+    if (id === 'more') { $('#more').scrollIntoView(); return; } // полка под руководством: открытая глава остаётся
     const el = id && document.getElementById(id), c = el && el.closest('.chap');
     root.classList.toggle('reading', !!c); root.classList.remove('seeking');
     chaps.forEach(x => x.classList.toggle('now', x === c));
