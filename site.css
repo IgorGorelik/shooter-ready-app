@@ -75,7 +75,7 @@ picture{display:block}
 .string a:hover{color:#fff}
 
 /* Сцены */
-section{position:relative}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}.tall{align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}.tall{align-items:start}
 .say h2+p{margin-top:22px;font-size:clamp(18px,1.500vw,21px);color:var(--soft);max-width:31em}
 .scene{padding-block:clamp(70px,9vw,130px)}.flip .say{order:2}
 .screens{display:flex;justify-content:center;gap:22px;align-items:center}.n2 .screen+.screen{margin-top:90px}.n2 img{width:min(250px,40vw)}
@@ -103,8 +103,8 @@ i.first,.legend .first:before,.parts .first b:before{background:var(--go)}i.spli
 .parts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;text-align:start}.parts li{background:#14171B;border:1px solid #ffffff14;border-radius:var(--r);padding:18px 20px}
 .parts b{font-weight:600}.parts .n{display:block;font:700 30px/1.300 var(--num);text-align:start}.parts p{color:var(--soft);font-size:16px;line-height:1.4}[dir=rtl] .parts .n{text-align:right}
 
-.weather{background:linear-gradient(#174a86,#4f8fc9 62%,#8fb6cf);overflow:hidden;--soft:#f0f6fb}
-.weather:before,.weather:after{content:"";position:absolute;inset:0;opacity:0}.weather:before{background:linear-gradient(#1b2347,#6b4a77 45%,#ef9a62)}.weather:after{background:linear-gradient(#101a3a,#33407a 50%,#d9704c)}
+@property --s1{syntax:"<color>";inherits:false;initial-value:#174a86}@property --s2{syntax:"<color>";inherits:false;initial-value:#4f8fc9}@property --s3{syntax:"<color>";inherits:false;initial-value:#8fb6cf}
+.weather{--s1:#174a86;--s2:#4f8fc9;--s3:#8fb6cf;background:linear-gradient(var(--s1),var(--s2) 54%,var(--s3));overflow:hidden;--soft:#f0f6fb}
 .weather .wrap{position:relative;z-index:1}.weather .say{text-shadow:0 1px 14px #0a203f99}
 
 .medals{background:radial-gradient(50% 60% at 50% 34%,#3a2f12,#0A0C0E 75%);text-align:center;padding-block:clamp(70px,9vw,130px)}
@@ -175,15 +175,8 @@ footer .more-apps:hover{background:#ffffff26;text-decoration:none}.more-apps svg
 .move .scene .screen,.move .medals li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes rise{from{opacity:0;translate:0 90px;scale:.92}}
 .move .n2 .screen+.screen,.move .n3 .screen:nth-child(2){animation-range:entry 12% cover 42%}
 .move .medals li:nth-child(1){--a:-50deg}.move .medals li:nth-child(3){--a:50deg}.move .medals li{animation-name:turn}@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(var(--a,120deg)) scale(.7)}}
-.move .weather:before{animation:dawn linear both;animation-timeline:view()}@keyframes dawn{0%,18%{opacity:1}46%,100%{opacity:0}}
-.move .weather:after{animation:dusk linear both;animation-timeline:view()}@keyframes dusk{0%,60%{opacity:0}100%{opacity:1}}}
+.move .weather{animation:sky linear both;animation-timeline:view()}@keyframes sky{0%,18%{--s1:#1b2347;--s2:#6b4a77;--s3:#ef9a62}46%,60%{--s1:#174a86;--s2:#4f8fc9;--s3:#8fb6cf}100%{--s1:#101a3a;--s2:#33407a;--s3:#d9704c}}}
 .fest{gap:10px;color:#dfe5e3}.fest:after{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#fff 7px,#0000 7.500px) #8b959466;transition:background .2s}.fest[aria-pressed=true]:after{background:radial-gradient(circle at 24px 10px,#fff 7px,#0000 7.500px) var(--go)}
 
-/* Праздник на всей странице: слой над фоном секций и под их содержимым; у закреплённой сцены — под ней целиком */
-.fall{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:1;pointer-events:none}.fall.over{z-index:5}
-/* Снимок стрельбища лежит под холстом набора (z-index -1), а первый экран начинается под шапкой: иначе гирлянды не видно */
+/* Праздник: снимок стрельбища лежит под холстом набора (z-index -1), а первый экран начинается под шапкой, иначе гирлянды не видно */
 .party .hero{margin-top:0;padding-top:0}
-.party main{touch-action:manipulation}.party .suggest{position:relative}.party .suggest,.party .hero,.party .apart .hold{z-index:2}.party .apart .hold{position:relative}.party.move .apart .hold{position:sticky}
-.party :is(section:not(.hero,.apart),footer)>:is(.wrap,.apps){position:relative;z-index:2}
-@media (max-height:760px){.party.move .apart .hold{position:relative}}
-@media (prefers-reduced-motion:reduce){.fall{display:none}}@media print{.fall{display:none}}

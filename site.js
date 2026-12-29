@@ -204,25 +204,14 @@ if ($('.gbook')) { // Руководство: обложки, одна глав�
 }
 
 if (window.Festive && $('.hero')) { // Праздники: FestiveKit/web, в обычный день не рисует и не грузит ничего. ?holiday=hanukkah — посмотреть другой
-  const holiday = new URLSearchParams(location.search).get('holiday') || undefined;
-  const f = Festive.start({ language: lang, hero: $('.hero'), caps: '.hero .pill, .show .iphone img', words: '.hero h1, .hero .lead, .hero .facts', dark: true, holiday });
+  // page — то, что стоит над падающим; у самих секций не должно быть position и z-index, иначе их фон его закроет
+  const f = Festive.start({ language: lang, hero: $('.hero'), caps: '.hero .pill, .show .iphone img', words: '.hero h1, .hero .lead, .hero .facts', dark: true,
+    page: 'main section:not(.hero) > .wrap, .apart .hold, .shelf .apps, footer > .wrap', holiday: new URLSearchParams(location.search).get('holiday') || undefined });
   if (f && f.holiday) {
-    // Набор живёт только в первом экране. На остальной странице — свой неподвижный слой: падающее за словами, ответ на нажатие поверх
-    const fall = document.createElement('div'), over = document.createElement('div'), dusk = matchMedia('(prefers-color-scheme: dark)');
-    fall.className = 'fall'; over.className = 'fall over'; $('main').before(fall, over);
-    let rest, from;
-    const lift = () => { if (rest.on) over.append(fall.lastChild); };
-    const lay = () => { rest?.stop(); rest = Festive.start({ language: lang, hero: fall, dark: dusk.matches, garland: false, holiday: f.holiday }); lift(); };
-    lay(); dusk.addEventListener('change', lay);
-    // Проба с мишенями (.stage) не отвечает снегом: там считают время
-    document.addEventListener('pointerdown', ev => { from = ev.isPrimary && !ev.button && !ev.target.closest('.hero, .top, .string, .stage, [popover]') ? ev : null; }, { passive: true });
-    document.addEventListener('pointerup', ev => {
-      if (from && Math.hypot(ev.clientX - from.clientX, ev.clientY - from.clientY) < 10 && ev.timeStamp - from.timeStamp < 500) rest.tap(ev.clientX, ev.clientY);
-      from = null;
-    }, { passive: true });
+    $('.stage')?.addEventListener('pointerdown', ev => ev.stopPropagation()); // проба с мишенями не отвечает снегом: там считают время
     const b = Object.assign(document.createElement('button'), { className: 'ghost fest', type: 'button' });
     const set = () => { b.setAttribute('aria-pressed', f.on); root.classList.toggle('party', f.on); };
-    b.textContent = f.label; b.addEventListener('click', () => { f.toggle(); rest.set(f.on); lift(); set(); }); set();
+    b.textContent = f.label; b.addEventListener('click', () => { f.toggle(); set(); }); set();
     $('.hero .act').append(b);
   }
 }
